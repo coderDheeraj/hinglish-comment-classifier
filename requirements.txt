@@ -2,6 +2,7 @@ pandas>=2.1
 scikit-learn>=1.4
 joblib
 matplotlib
-gradio>=4.0
+streamlit>=1.39
+
 torch
 transformers>=4.40

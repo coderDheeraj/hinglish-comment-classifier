@@ -1,35 +1,31 @@
-# Hinglish Comment Classifier
+# YouTube comments
 
-A small project for classifying Hinglish YouTube comments as Negative, Neutral, or Positive. It uses Hindi written in Roman script mixed with English, like "Bhai kya video banaya hai, maza aa gaya".
+Paste a video link and the app checks its public comments with the saved Hinglish model. It shows the sentiment split, repeated positive and negative comments, and common words and phrases.
 
-## Data
+The model was trained on Hinglish comments, so treat the results as a rough estimate. Replies are included by default. You can change the comment limit in the sidebar.
 
-The data comes from [Hinglish YouTube Sentiments](https://huggingface.co/datasets/shae2977/hinglish-youtube-sentiments-dataset), which has 3,190 labeled comments from 23 videos. After removing duplicate comments, 3,181 are used.
+## Run
 
-The splits are by video, so comments from one video cannot appear in both training and test data. The test set has 856 comments from 7 unseen videos. Its class balance is uneven, so macro F1 is reported along with accuracy.
-
-## Baseline result
-
-| Model | Test macro F1 | Accuracy |
-|---|---:|---:|
-| Word and character TF-IDF with Logistic Regression | 0.629 | 0.678 |
-
-Character n-grams help with spelling variations such as nahi, nhi, and nahin.
-
-![Confusion matrix](reports/confusion_baseline.png)
-
-The baseline's incorrect predictions are in `reports/baseline_errors.csv`. It can miss sarcasm, mixed opinions, and comments where the sentiment is about the movie rather than the creator.
-
-## Run it
-
-Install the requirements and start the demo:
+Enable YouTube Data API v3 and make an API key, then run:
 
 ```bash
 pip install -r requirements.txt
-python app.py
+streamlit run app.py
 ```
 
-The demo uses the saved TF-IDF model. To recreate it and the error report:
+Paste the link and API key into the app. On Streamlit Community Cloud, add the key as `YOUTUBE_API_KEY` in the app's secrets:
+
+```toml
+YOUTUBE_API_KEY = "your-api-key"
+```
+
+Don't put the key in this repo.
+
+## Model
+
+The baseline is TF-IDF with Logistic Regression. Its macro F1 on the video-level test split is 0.629. The data and test errors are in `data/` and `reports/`.
+
+To rebuild the baseline:
 
 ```bash
 python src/prepare.py
@@ -37,4 +33,4 @@ python src/baseline.py
 python src/errors.py
 ```
 
-`prepare.py` downloads the source data if `data/comments.csv` is missing. The optional MuRIL fine-tuning script is in `src/finetune.py`; it downloads the pretrained model and takes considerably more time than the baseline.
+There is also an optional MuRIL fine-tuning script in `src/finetune.py`. It needs the extra packages in `requirements-transformer.txt`.
