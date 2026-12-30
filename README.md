@@ -1,5 +1,7 @@
 # YouTube comments
 
+Try the [live dashboard](https://hinglish-comment-classifier-7fjbgohhca3zhg358ao3hp.streamlit.app/).
+
 Paste a video link and the app checks its public comments with the saved Hinglish model. It shows the sentiment split, repeated positive and negative comments, and common words and phrases.
 
 The model was trained on Hinglish comments, so treat the results as a rough estimate. Replies are included by default. You can change the comment limit in the sidebar.
